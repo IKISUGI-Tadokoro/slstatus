@@ -66,10 +66,15 @@ static const char unknown_str[] = "n/a";
  */
 static const struct arg args[] = {
     /* function       format          argument */
-    {wifi_essid, " Wi-Fi %s | ", "wlp7s0"},
-    {wifi_perc, "%s%% | ", "wlp7s0"},
+    {wifi_essid, " Wi-Fi %s ", "wlp2s0"},
+    {wifi_perc, "%s%% | ", "wlp2s0"},
     {run_command, "%s | ", "/home/iksg/.local/bin/volume-status"},
-    {cpu_perc, "CPU %s%% | ", NULL},
-    {ram_perc, "MEM %s%% | ", NULL},
-    {datetime, "%s", "%Y-%m-%d (%a) %H:%M "},
+    {cpu_freq, "CPU %sHz ", NULL},
+    {cpu_perc, "%s%% | ", NULL},
+    //    {ram_perc, "MEM %s%% | ", NULL},
+    {ram_used, "RAM %s/", NULL},
+    {ram_total, "%s | ", NULL},
+    {battery_state, "BAT %s ", "BAT0"},
+    {battery_perc, "%s%% | ", "BAT0"},
+    {datetime, "%s", "%Y-%m-%d (%a) %H:%M"},
 };
