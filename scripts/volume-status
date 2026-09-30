@@ -1,0 +1,17 @@
+#!/bin/sh
+
+out=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null) || {
+    printf "VOL n/a"
+    exit 0
+}
+
+vol=$(printf '%s\n' "$out" | awk '{ printf "%d", ($2 * 100) + 0.5 }')
+
+case "$out" in
+    *MUTED*)
+        printf "VOL %s%% MUTE" "$vol"
+        ;;
+    *)
+        printf "VOL %s%%" "$vol"
+        ;;
+esac
